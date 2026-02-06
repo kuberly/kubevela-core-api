@@ -23,7 +23,6 @@ import (
 	v1beta1 "github.com/kuberly/kubevela-core-api/apis/core.oam.dev/v1beta1"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	labels "k8s.io/apimachinery/pkg/labels"
-	schema "k8s.io/apimachinery/pkg/runtime/schema"
 	types "k8s.io/apimachinery/pkg/types"
 	watch "k8s.io/apimachinery/pkg/watch"
 	testing "k8s.io/client-go/testing"
@@ -35,28 +34,30 @@ type FakeDefinitionRevisions struct {
 	ns   string
 }
 
-var definitionrevisionsResource = schema.GroupVersionResource{Group: "core.oam.dev", Version: "v1beta1", Resource: "definitionrevisions"}
+var definitionrevisionsResource = v1beta1.SchemeGroupVersion.WithResource("definitionrevisions")
 
-var definitionrevisionsKind = schema.GroupVersionKind{Group: "core.oam.dev", Version: "v1beta1", Kind: "DefinitionRevision"}
+var definitionrevisionsKind = v1beta1.SchemeGroupVersion.WithKind("DefinitionRevision")
 
 // Get takes name of the definitionRevision, and returns the corresponding definitionRevision object, and an error if there is any.
 func (c *FakeDefinitionRevisions) Get(ctx context.Context, name string, options v1.GetOptions) (result *v1beta1.DefinitionRevision, err error) {
+	emptyResult := &v1beta1.DefinitionRevision{}
 	obj, err := c.Fake.
-		Invokes(testing.NewGetAction(definitionrevisionsResource, c.ns, name), &v1beta1.DefinitionRevision{})
+		Invokes(testing.NewGetActionWithOptions(definitionrevisionsResource, c.ns, name, options), emptyResult)
 
 	if obj == nil {
-		return nil, err
+		return emptyResult, err
 	}
 	return obj.(*v1beta1.DefinitionRevision), err
 }
 
 // List takes label and field selectors, and returns the list of DefinitionRevisions that match those selectors.
 func (c *FakeDefinitionRevisions) List(ctx context.Context, opts v1.ListOptions) (result *v1beta1.DefinitionRevisionList, err error) {
+	emptyResult := &v1beta1.DefinitionRevisionList{}
 	obj, err := c.Fake.
-		Invokes(testing.NewListAction(definitionrevisionsResource, definitionrevisionsKind, c.ns, opts), &v1beta1.DefinitionRevisionList{})
+		Invokes(testing.NewListActionWithOptions(definitionrevisionsResource, definitionrevisionsKind, c.ns, opts), emptyResult)
 
 	if obj == nil {
-		return nil, err
+		return emptyResult, err
 	}
 
 	label, _, _ := testing.ExtractFromListOptions(opts)
@@ -75,28 +76,30 @@ func (c *FakeDefinitionRevisions) List(ctx context.Context, opts v1.ListOptions)
 // Watch returns a watch.Interface that watches the requested definitionRevisions.
 func (c *FakeDefinitionRevisions) Watch(ctx context.Context, opts v1.ListOptions) (watch.Interface, error) {
 	return c.Fake.
-		InvokesWatch(testing.NewWatchAction(definitionrevisionsResource, c.ns, opts))
+		InvokesWatch(testing.NewWatchActionWithOptions(definitionrevisionsResource, c.ns, opts))
 
 }
 
 // Create takes the representation of a definitionRevision and creates it.  Returns the server's representation of the definitionRevision, and an error, if there is any.
 func (c *FakeDefinitionRevisions) Create(ctx context.Context, definitionRevision *v1beta1.DefinitionRevision, opts v1.CreateOptions) (result *v1beta1.DefinitionRevision, err error) {
+	emptyResult := &v1beta1.DefinitionRevision{}
 	obj, err := c.Fake.
-		Invokes(testing.NewCreateAction(definitionrevisionsResource, c.ns, definitionRevision), &v1beta1.DefinitionRevision{})
+		Invokes(testing.NewCreateActionWithOptions(definitionrevisionsResource, c.ns, definitionRevision, opts), emptyResult)
 
 	if obj == nil {
-		return nil, err
+		return emptyResult, err
 	}
 	return obj.(*v1beta1.DefinitionRevision), err
 }
 
 // Update takes the representation of a definitionRevision and updates it. Returns the server's representation of the definitionRevision, and an error, if there is any.
 func (c *FakeDefinitionRevisions) Update(ctx context.Context, definitionRevision *v1beta1.DefinitionRevision, opts v1.UpdateOptions) (result *v1beta1.DefinitionRevision, err error) {
+	emptyResult := &v1beta1.DefinitionRevision{}
 	obj, err := c.Fake.
-		Invokes(testing.NewUpdateAction(definitionrevisionsResource, c.ns, definitionRevision), &v1beta1.DefinitionRevision{})
+		Invokes(testing.NewUpdateActionWithOptions(definitionrevisionsResource, c.ns, definitionRevision, opts), emptyResult)
 
 	if obj == nil {
-		return nil, err
+		return emptyResult, err
 	}
 	return obj.(*v1beta1.DefinitionRevision), err
 }
@@ -111,7 +114,7 @@ func (c *FakeDefinitionRevisions) Delete(ctx context.Context, name string, opts 
 
 // DeleteCollection deletes a collection of objects.
 func (c *FakeDefinitionRevisions) DeleteCollection(ctx context.Context, opts v1.DeleteOptions, listOpts v1.ListOptions) error {
-	action := testing.NewDeleteCollectionAction(definitionrevisionsResource, c.ns, listOpts)
+	action := testing.NewDeleteCollectionActionWithOptions(definitionrevisionsResource, c.ns, opts, listOpts)
 
 	_, err := c.Fake.Invokes(action, &v1beta1.DefinitionRevisionList{})
 	return err
@@ -119,11 +122,12 @@ func (c *FakeDefinitionRevisions) DeleteCollection(ctx context.Context, opts v1.
 
 // Patch applies the patch and returns the patched definitionRevision.
 func (c *FakeDefinitionRevisions) Patch(ctx context.Context, name string, pt types.PatchType, data []byte, opts v1.PatchOptions, subresources ...string) (result *v1beta1.DefinitionRevision, err error) {
+	emptyResult := &v1beta1.DefinitionRevision{}
 	obj, err := c.Fake.
-		Invokes(testing.NewPatchSubresourceAction(definitionrevisionsResource, c.ns, name, pt, data, subresources...), &v1beta1.DefinitionRevision{})
+		Invokes(testing.NewPatchSubresourceActionWithOptions(definitionrevisionsResource, c.ns, name, pt, data, opts, subresources...), emptyResult)
 
 	if obj == nil {
-		return nil, err
+		return emptyResult, err
 	}
 	return obj.(*v1beta1.DefinitionRevision), err
 }
